@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#1976D2" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ECHO LABS" />
+  <title>ECHO LABS — 4-in-1 Physics Arcade</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HOME HUB HEADER -->
+    <header id="hubHeader" class="hub-header">
+      <div class="hub-title-wrap">
+        <h1 class="hub-title">ECHO LABS</h1>
+        <p class="hub-subtitle">4-in-1 Physics Arcade</p>
+      </div>
+      <div class="hub-actions">
+        <button id="soundToggleBtn" class="icon-btn" type="button" aria-label="Toggle Sound" title="Sound Toggle">
+          <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <svg class="sound-off hidden" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor" />
+            <line x1="22" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <line x1="16" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- SHARED IN-GAME TOP BAR -->
+    <header id="gameHeader" class="game-header hidden">
+      <button id="backBtn" class="back-btn" type="button" aria-label="Back to Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Menu</span>
+      </button>
+
+      <div class="game-head-center">
+        <div id="gameTitle" class="game-head-title">Echo Pulse</div>
+        <button id="levelSelectorBtn" class="level-pill" type="button">Level 1/4</button>
+      </div>
+
+      <div class="game-head-actions">
+        <!-- Flashlight Sync toggle (visible ONLY in Echo Pulse) -->
+        <button id="torchToggleBtn" class="icon-btn-sm hidden" type="button" aria-label="Sync Phone Flash" title="Sync Phone Flash">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button id="restartBtn" class="icon-btn-sm" type="button" aria-label="Restart" title="Restart">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button id="inGameSoundBtn" class="icon-btn-sm" type="button" aria-label="Toggle Sound" title="Sound Toggle">
+          <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <svg class="sound-off hidden" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor" />
+            <line x1="22" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <line x1="16" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- HOME HUB -->
+      <section id="hubView" class="view active" aria-label="Echo Labs Hub">
+        <div class="summary-pill">
+          <span class="star-gold">★</span>
+          <span id="totalStarsLabel">Total Stars: 0 / 48</span>
+          <span class="pill-sep">•</span>
+          <span id="totalScoreLabel">Best: 0</span>
+        </div>
+
+        <div id="gamesGrid" class="games-grid"></div>
+      </section>
+
+      <!-- ACTIVE GAME VIEW -->
+      <section id="gameView" class="view game-view" aria-label="Active Game">
+        <div id="gameStatusBar" class="game-status-bar"></div>
+        <div id="canvasStage" class="canvas-stage">
+          <canvas id="gameCanvas"></canvas>
+          <div id="screenFlashOverlay" class="screen-flash hidden" aria-hidden="true"></div>
+        </div>
+        <div id="gameControls" class="game-controls"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- LEVEL SELECT MODAL -->
+  <div id="levelModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="levelModalTitle">Select Level</h3>
+        <button id="closeLevelModal" class="modal-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="levelGrid" class="level-grid"></div>
+    </div>
+  </div>
+
+  <!-- WIN MODAL -->
+  <div id="winModal" class="modal-backdrop hidden">
+    <div class="modal-card win-card">
+      <div class="win-badge">STAGE CLEAR</div>
+      <div id="winStars" class="win-stars">★★★</div>
+      <h3 id="winTitle">Resonance Achieved!</h3>
+      <p id="winScore" class="win-sub">Score: 1,000</p>
+      <div class="win-actions">
+        <button id="winReplayBtn" class="btn-outline" type="button">Replay</button>
+        <button id="winNextBtn" class="btn-primary" type="button">Next Level</button>
+      </div>
+      <button id="winMenuBtn" class="btn-link" type="button">Back to Menu</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
